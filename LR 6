@@ -1,0 +1,41 @@
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+    static void Main()
+    {
+        string text = @"Ехал грека через реку, видит грека — в реке рак, сунул грека руку в реку, рак за руку грека — цап.";
+        Console.WriteLine("Текст: " + text);
+        Console.WriteLine("Количество символов: " + text.Length);
+
+        Regex words = new Regex(@"\b\w+\b");
+        MatchCollection wordMatches = words.Matches(text);
+        Console.WriteLine("Количество слов: " + wordMatches.Count);
+        Console.WriteLine();
+
+        Regex greka = new Regex(@"грека");
+        Console.WriteLine("Слово Грека встречается: " + greka.Matches(text).Count);
+        Console.WriteLine();
+
+        Console.WriteLine("Строки начинающие с Р: ");
+        MatchCollection startR = Regex.Matches(text, @"\bр\w+");
+        foreach (Match m in startR)
+        {
+            Console.WriteLine(m.Value);
+        }
+        Console.WriteLine();
+
+        Console.WriteLine("Строки заканчивающейса на реку: ");
+        MatchCollection endReku = Regex.Matches(text, @"\w*реку\b");
+        foreach (Match m in endReku)
+        {
+            Console.WriteLine(m.Value);
+        }
+        Console.WriteLine();
+        string newText = Regex.Replace(text, "рак", "краб");
+
+        Console.WriteLine("Измененный текст(краб): ");
+        Console.WriteLine(newText);
+    }
+}
